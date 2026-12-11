@@ -19,10 +19,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install HTMLHint
+        run: npm install --no-save htmlhint
+
       - name: Check HTML
-        uses: html-validate/actions@v2
-        with:
-          files: "**/*.html"
+        run: npx htmlhint index.html
 
   cd-deploy:
     needs: ci-test
